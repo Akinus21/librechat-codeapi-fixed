@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Login to Forgejo registry
-        run: echo "${{ secrets.FORGEJO_TOKEN }}" | docker login forge.akinus21.com -u akinus21 --password-stdin
+        run: echo "${{ secrets.FORGEJOBOT_TOKEN }}" | docker login forge.akinus21.com -u akinus21 --password-stdin
 
       - name: Build and push
         run: |
