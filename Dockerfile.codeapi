@@ -1,0 +1,9 @@
+# Dockerfile.codeapi
+FROM ghcr.io/usnavy13/librecodeinterpreter:main
+
+# Fix the bind-mount path the nsjail config expects
+RUN ln -sf /usr/local/lib/python3.12 /usr/local/lib/python3 && \
+    ln -sf /usr/local/bin/python3.12 /usr/local/bin/python3 && \
+    mkdir -p /mnt/data
+
+COPY repl_server.py /app/repl_server.py
