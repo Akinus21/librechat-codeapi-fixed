@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Login to Forgejo registry
-        run: echo "${{ secrets.FORGEJOBOT_TOKEN }}" | docker login forge.akinus21.com -u akinus21 --password-stdin
+        run: echo "${{ secrets.FORGEJOBOT_TOKEN }}" | docker login forge.akinus21.com -u akinus --password-stdin
 
       - name: Debug Docker Environment
         run: |
@@ -23,6 +23,6 @@ jobs:
       
       - name: Build and push
         run: |
-          docker build -t forge.akinus21.com/akinus21/librechat-codeapi-fixed:latest \
+          docker build -t forge.akinus21.com/akinus/librechat-codeapi-fixed:latest \
             -f Dockerfile.codeapi .
-          docker push forge.akinus21.com/akinus21/librechat-codeapi-fixed:latest
+          docker push forge.akinus21.com/akinus/librechat-codeapi-fixed:latest
