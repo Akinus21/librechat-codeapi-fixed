@@ -1,0 +1,19 @@
+name: Build and Push
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to Forgejo registry
+        run: echo "${{ secrets.FORGEJO_TOKEN }}" | docker login forge.akinus21.com -u akinus21 --password-stdin
+
+      - name: Build and push
+        run: |
+          docker build -t forge.akinus21.com/akinus21/librechat-codeapi-fixed:latest \
+            -f Dockerfile.codeapi .
+          docker push forge.akinus21.com/akinus21/librechat-codeapi-fixed:latest
