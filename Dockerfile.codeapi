@@ -2,6 +2,12 @@ FROM ghcr.io/usnavy13/librecodeinterpreter:main
 
 RUN ln -sf /usr/local/lib/python3.12 /usr/local/lib/python3 && \
     ln -sf /usr/local/bin/python3.12 /usr/local/bin/python3 && \
-    mkdir -p /mnt/data /opt
+    mkdir -p /mnt/data \
+             /var/lib/code-interpreter/sandboxes \
+             /var/lib/code-interpreter/empty_proc \
+             /app/ssl \
+             /app/dashboard \
+             /var/lib/php/sessions \
+             /run/lock
 
 COPY repl_server.py /opt/repl_server.py
