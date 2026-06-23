@@ -1,18 +1,21 @@
-# repl_server.py
-"""Minimal REPL server for nsjail sandbox. Communicates via stdin/stdout JSON protocol."""
-
+#!/usr/bin/env python3
+"""Minimal REPL server for nsjail sandbox."""
 import sys
 import json
 import io
 import traceback
 import signal
+import os
 from contextlib import redirect_stdout, redirect_stderr
+
+# Force unbuffered stdout so the ready signal reaches the parent immediately
+sys.stdout = os.fdopen(sys.stdout.fileno(), 'wb', buffering=0)
 
 DELIMITER = b"\n---END---\n"
 
 def send(obj: dict):
-    sys.stdout.buffer.write(json.dumps(obj).encode("utf-8") + DELIMITER)
-    sys.stdout.buffer.flush()
+    sys.stdout.write(json.dumps(obj).encode("utf-8") + DELIMITER)
+    sys.stdout.flush()
 
 def execute(code: str, timeout: int, working_dir: str) -> dict:
     stdout_buf = io.StringIO()
@@ -33,13 +36,13 @@ def execute(code: str, timeout: int, working_dir: str) -> dict:
     }
 
 def main():
-    # Signal ready
+    stdin = os.fdopen(sys.stdin.fileno(), 'rb', buffering=0)
     send({"status": "ready"})
 
     buf = b""
     while True:
         try:
-            chunk = sys.stdin.buffer.read(4096)
+            chunk = stdin.read(4096)
             if not chunk:
                 break
             buf += chunk
@@ -59,5 +62,5 @@ def main():
             break
 
 if __name__ == "__main__":
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    signal.signal(sigterm := signal.SIGTERM, lambda *_: sys.exit(0))
     main()
